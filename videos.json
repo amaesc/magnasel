@@ -1,4 +1,20 @@
 [
-  {"id": "logo", "t": "El logo de Magnacel", "v": "videos/logo-magnacel.mp4", "p": "videos/logo-magnacel.jpg"},
-  {"id": "balon", "t": "Dominando el balón con Magnacel", "v": "videos/dominando-el-balon.mp4", "p": "videos/dominando-el-balon.jpg"}
+  {
+    "id": "comercial",
+    "t": "Comercial de Magnacel",
+    "v": "videos/comercial-magnacel.mp4",
+    "p": "videos/comercial-magnacel.jpg"
+  },
+  {
+    "id": "logo",
+    "t": "El logo de Magnacel",
+    "v": "videos/logo-magnacel.mp4",
+    "p": "videos/logo-magnacel.jpg"
+  },
+  {
+    "id": "balon",
+    "t": "Dominando el balón con Magnacel",
+    "v": "videos/dominando-el-balon.mp4",
+    "p": "videos/dominando-el-balon.jpg"
+  }
 ]
