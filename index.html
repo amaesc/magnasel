@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnacel celulares</title>
+<meta name="claude:search" content="Sitio web de Magnacel, tienda de celulares. Muestra una oferta por volumen, un catálogo con filtros por uso, un carrito y el envío del pedido por WhatsApp. La canción de la tienda empieza con el primer clic y un botón la pausa. Incluye los cuatro locales, con mapas y rutas, y el organigrama del equipo. Un menú fijo lleva a cada sección. Cierra con un video de un futbolista y una sección de videos de la tienda. Estilo de estadio de fútbol en azul y rojo con el logo del balón. También: tienda en línea, landing page, e-commerce de teléfonos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{--noche:#050b2c;--azul:#0b2fb3;--rojo:#d0142c;--luz:#ffe2a3;--tinta:#0a1030}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--tinta);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:850;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:20px}.con-logo{display:flex;align-items:center;gap:clamp(12px,1.6vw,20px)}.con-logo img{flex:none;width:clamp(66px,7.2vw,96px);height:auto;animation:gira 5s ease-in-out infinite}
+@keyframes gira{0%{transform:perspective(500px) rotateY(0)}40%,100%{transform:perspective(500px) rotateY(360deg)}}p{margin:0;max-width:62ch}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px,calc(50vw - 620px))}
+button,.btn{font:inherit;font-weight:750;min-height:46px;border:0;border-radius:8px;padding:10px 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.rojo{background:var(--rojo);color:#fff}.rojo:hover{background:#a90d21}
+:focus-visible{outline:3px solid #4d8dff;outline-offset:3px}
+.nota{font-size:14px;color:#56608a}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.tope{position:sticky;top:0;z-index:5;background:var(--noche)}
+header{background:var(--noche);color:#fff;display:flex;align-items:center;gap:28px;padding:10px max(5vw,16px,calc(50vw - 620px))}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:850;font-stretch:112%;font-size:22px;margin-right:auto}
+.marca img{width:44px;height:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--rojo);padding:0 max(calc(5vw - 14px),4px,calc(50vw - 634px))}nav::-webkit-scrollbar{display:none}
+nav a,nav button{flex:none;background:none;color:#fff;text-decoration:none;font-size:16px;font-weight:700;min-height:46px;padding:0 14px;border-radius:0;display:inline-flex;align-items:center;white-space:nowrap}
+nav a:hover,nav button:hover,nav [aria-expanded=true]{background:#a90d21}nav :focus-visible{outline-color:#fff;outline-offset:-4px}nav [hidden],.sub[hidden]{display:none}
+nav button::after{content:"";width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:9px}nav [aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.sub{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 14px 24px #050b2c40;display:flex;flex-wrap:wrap;gap:8px;padding:16px max(5vw,16px,calc(50vw - 620px))}
+.sub a,.sub button{background:#e9edfb;color:var(--tinta);text-decoration:none;font-weight:700;font-size:16px;min-height:46px;border-radius:8px;padding:0 16px;display:inline-flex;align-items:center}.sub a:hover,.sub button:hover{background:var(--tinta);color:#fff}
+.volver{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin-top:44px}.volver::before{content:"";width:9px;height:9px;border:solid;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg);margin-right:12px}.volver:hover{background:#0a103022}
+#abrir{background:#fff;color:var(--tinta)}
+#musica{background:transparent;color:#fff;gap:8px;padding:10px 14px;box-shadow:inset 0 0 0 2px #ffffff80}#musica[aria-pressed=true]{background:var(--rojo);box-shadow:none}
+header a,header button{white-space:nowrap}
+@media(max-width:400px){header .marca{font-size:18px;gap:7px}header .marca img{width:36px}#abrir{font-size:15px}}
+@media(max-width:760px){header{gap:10px}#musica span{display:none}#musica,#abrir{padding-inline:12px}}
+</style>
+<div class="tope" id="tope"><header><a class="marca" href="#inicio"><img src="logo.png" alt="">Magnacel</a>
+<button id="musica" aria-pressed="false" aria-label="Activar música"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Música</span></button>
+<button id="abrir">Carrito (<span id="cuenta">0</span>)</button></header>
+<nav aria-label="Secciones"><a href="#ofertas">Ofertas</a><a href="#posiciones">Elige por uso</a><button data-sub="sub-cel" aria-expanded="false" aria-controls="sub-cel">Celulares</button><a href="#comprar">Cómo comprar</a><button data-sub="sub-loc" aria-expanded="false" aria-controls="sub-loc">Locales</button><a href="#organigrama">Organigrama</a><a href="#contacto">Contacto</a><a href="#videos" id="ir-videos" hidden>Videos</a></nav>
+<div class="sub" id="sub-cel" hidden><button data-f="">Todos los celulares</button><button data-f="ataque">Delantero Matón: potencia</button><button data-f="medio">Medio Campo Mágico: equilibrio</button><button data-f="defensa">Defensa Impasable: batería</button><button data-f="banca">Titular económico</button><button data-f="lujo">Banca de Lujo</button></div>
+<div class="sub" id="sub-loc" hidden><a href="#ubicacion">Todos los locales</a><a href="#local-villa">Francisco Villa</a><a href="#local-centro">Centro</a><a href="#local-santo-nino">Santo Niño</a><a href="#local-cuauhtemoc">Cuauhtémoc</a></div></div>
+
+<style>
+.hero{background:radial-gradient(circle at 78% 50%,#5d0b2b 0,#1b0c40 38%,var(--noche) 68%);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding-block:0;overflow:hidden}
+.hero h1{font-size:clamp(36px,5.2vw,64px)}.hero p{font-size:19px;margin:20px 0 28px;color:#dfe5ff}
+.hero video{transition:opacity .35s;display:block;width:100%;max-height:720px;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 74%,transparent);mask:radial-gradient(closest-side,#000 74%,transparent)}
+.fila{display:flex;flex-wrap:wrap;gap:12px}.claro{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:44px}.hero video{order:-1;max-height:none;height:auto}}
+</style>
+<section class="hero band" id="inicio"><div><h1>Tu próximo celular juega en Magnacel</h1>
+<p>Elige tu equipo, arma tu pedido y envíalo por WhatsApp. Te atendemos directamente, desde 2021.</p>
+<div class="fila"><a class="btn rojo" href="#equipos">Ver celulares</a><a class="btn claro" href="#comprar">Cómo comprar</a></div></div>
+<video id="intro" src="intro.mp4" poster="estadio.jpg" muted playsinline preload="auto" aria-label="Logo de Magnacel: un balón que también es un globo terráqueo, en un estadio iluminado"></video></section>
+
+<style>
+.oferta{background:#ffcf6b}.oferta .arriba{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+.oferta p{font-size:20px;margin:18px 0 26px}
+.tarjeta{background:linear-gradient(135deg,#d0142c,#7d0a1d);color:#fff;border-radius:16px;aspect-ratio:1.586;max-width:380px;width:100%;justify-self:end;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg);box-shadow:10px 12px 0 #0a103026;position:relative;overflow:hidden}
+.tarjeta::after{content:"";position:absolute;right:-60px;bottom:-80px;width:230px;aspect-ratio:1;border:16px solid #ffffff26;border-radius:50%}
+.tarjeta b{font-size:28px;font-weight:850;font-stretch:112%;line-height:1.1}.tarjeta span{font-size:19px;font-weight:650}
+.seis{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;text-align:center;font-weight:750}
+.seis li{padding:18px 6px 14px;border-radius:12px;background:#ffffff80}.seis svg{height:130px;width:auto;max-width:100%;display:block;margin:0 auto 10px}
+.oferta .cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}.oferta .cond div{display:block;border:0;border-top:3px solid var(--tinta);padding:12px 0 0}.oferta .cond dd{color:var(--tinta);font-size:16px;line-height:1.45;margin-top:4px}
+.seis li:last-child{background:var(--rojo);color:#fff}
+@media(max-width:700px){.oferta .arriba{grid-template-columns:minmax(0,1fr)}.tarjeta{justify-self:start;max-width:320px}.seis{grid-template-columns:repeat(3,minmax(0,1fr))}.oferta .cond{grid-template-columns:repeat(2,minmax(0,1fr))}.seis svg{height:96px}}
+</style>
+<section class="oferta band" id="ofertas"><div class="arriba"><div><h2 class="con-logo"><img src="logo.png" alt="">Compra 5 celulares y llévate el 6.º a mitad de precio</h2>
+<p>Además, tu compra incluye 6 meses de membresía en Xavis Bar, con 1 caguama Miller para mayores de 18 años.</p><a class="btn rojo" href="#equipos">Elegir mis celulares</a></div>
+<div class="tarjeta"><b>Xavis Bar</b><span>Membresía por 6 meses</span></div></div><ol class="seis" id="seis"></ol>
+<dl class="cond"><div><dt>Vigencia</dt><dd>Hasta el 10 de marzo de 2027 o hasta agotar existencias, lo que ocurra primero.</dd></div>
+<div><dt>Dónde aplica</dt><dd>Solo comprando en el local de Calle Rubén Jaramillo #95 (Xavis Bar).</dd></div>
+<div><dt>Descuento</dt><dd>Para el celular de menor precio, una vez por pedido.</dd></div>
+<div><dt>Membresía</dt><dd>6 meses. Incluye 1 caguama Miller, solo para mayores de 18 años.</dd></div></dl><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.cancha{background:var(--azul);color:#fff;position:relative}
+.cancha>p{margin:14px 0 30px;color:#dbe4ff}
+.campo{border:3px solid #fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#0b2fb3 0 12.5%,#0d38cc 12.5% 25%)}
+.campo::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #ffffff59}
+.campo::after{content:"";position:absolute;left:50%;top:50%;width:200px;aspect-ratio:1;border:3px solid #ffffff2e;border-radius:50%;transform:translate(-50%,-50%)}
+.campo button{position:relative;z-index:1;background:none;color:#fff;flex-direction:column;gap:4px;padding:28px 10px;border-radius:0;font-size:19px;justify-content:start;text-align:center}
+.campo button svg{height:150px;width:auto;margin-bottom:12px;transition:transform .2s}.campo button:hover svg{transform:translateY(-6px)}
+.campo small{font-size:15px;font-weight:450;line-height:1.35}
+.campo button:nth-child(even){padding-top:60px}.campo button:nth-child(odd){padding-bottom:60px}
+@media(max-width:640px){.campo{grid-template-columns:repeat(2,minmax(0,1fr))}.campo button:nth-child(n){padding:24px 10px}.campo svg{height:120px!important}}
+</style>
+<section class="cancha band" id="posiciones"><h2 class="con-logo"><img src="logo.png" alt="">¿En qué posición lo necesitas?</h2><p>Toca una posición y te mostramos los celulares que mejor la cubren.</p><div class="campo" id="campo"></div><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.barra{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px;align-items:center}
+.barra button{background:#e9edfb;color:var(--tinta)}.barra button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.barra label{margin-left:auto;display:flex;align-items:center;gap:10px}
+select{font:inherit;font-size:16px;min-height:46px;border:2px solid var(--tinta);border-radius:8px;padding:0 10px;background:#fff;color:var(--tinta)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:36px 24px;margin-top:24px}
+.lista article{display:flex;flex-direction:column}
+.foto{border-radius:12px;display:grid;place-items:center;padding:26px 10px;margin-bottom:16px}.foto svg{height:230px;width:auto;max-width:100%}
+.lista p{font-size:16px;color:#3d4670;margin:6px 0 14px}
+.pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.pie b{font-size:24px;font-stretch:112%;font-weight:850}
+@media(max-width:640px){.barra label{margin-left:0}}
+</style>
+<section class="band" id="equipos"><h2 class="con-logo"><img src="logo.png" alt="">Celulares</h2>
+<div class="barra"><div class="fila" id="filtros"></div><label for="orden">Ordenar <select id="orden"><option value="">Destacados</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></label></div>
+<p class="nota">Equipos, imágenes y precios de ejemplo, pendientes del inventario real.</p>
+<div class="lista" id="lista" aria-live="polite"></div><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.pasos{background:var(--rojo);color:#fff}.pasos ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.pasos li{border-top:4px solid #fff;padding-top:18px}.pasos h3{font-size:25px;margin-bottom:8px}
+@media(max-width:640px){.pasos ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pasos band" id="comprar"><h2 class="con-logo"><img src="logo.png" alt="">Comprar toma tres jugadas</h2><ol>
+<li><h3>Elige</h3><p>Agrega al carrito los celulares que te interesan.</p></li>
+<li><h3>Envía</h3><p>El sitio escribe tu pedido completo y lo abre en WhatsApp.</p></li>
+<li><h3>Acuerda</h3><p>Confirmamos contigo disponibilidad, forma de pago y entrega.</p></li></ol><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.locales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 40px;margin-top:36px}
+.locales article{border-top:4px solid var(--tinta);padding-top:20px}.locales h3{font-size:26px}
+.locales p{margin:8px 0}.locales .dir{font-size:19px;font-weight:700;line-height:1.35}.locales .btn{margin-top:10px}
+.mapa{display:block;height:340px;border-radius:12px;margin-bottom:20px;background:#f2efe9 no-repeat 0 -205px}
+.credito{font-size:13px;margin-top:32px}.credito a{color:inherit}
+@media(max-width:700px){.locales{grid-template-columns:minmax(0,1fr)}.mapa{height:300px}}
+</style>
+<section class="band" id="ubicacion"><h2 class="con-logo"><img src="logo.png" alt="">Cuatro locales para visitarnos</h2><div class="locales">
+<article id="local-villa"><a class="mapa" style="background-image:url(mapa.jpg)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Rub%C3%A9n+Jaramillo+95%2C+Francisco+Villa%2C+Chihuahua%2C+Chih.%2C+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Mapa del local Francisco Villa. Abrir ruta en Google Maps"></a><h3>Francisco Villa</h3><p class="dir">Calle Rubén Jaramillo #95, colonia Francisco Villa, Chihuahua</p><p>A unos pasos de la Avenida de las Industrias. Referencia: Xavis Bar.</p><p>Lunes a domingo, de 8:30 a 17:00 h<br>WhatsApp 614 222 22 22 y 614 444 44 44</p><a class="btn rojo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Rub%C3%A9n+Jaramillo+95%2C+Francisco+Villa%2C+Chihuahua%2C+Chih.%2C+M%C3%A9xico" target="_blank" rel="noopener">Abrir ruta en Google Maps</a></article>
+<article id="local-centro"><a class="mapa" style="background-image:url(mapa-centro.jpg)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Juli%C3%A1n+Carrillo+100%2C+Zona+Centro%2C+Chihuahua%2C+Chih.%2C+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Mapa del local Centro. Abrir ruta en Google Maps"></a><h3>Centro</h3><p class="dir">Calle Julián Carrillo #100, Zona Centro, Chihuahua</p><p>Cerca de la Avenida Independencia.</p><p>Lunes a domingo, de 8:30 a 17:00 h<br>Teléfono por confirmar</p><a class="btn rojo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Juli%C3%A1n+Carrillo+100%2C+Zona+Centro%2C+Chihuahua%2C+Chih.%2C+M%C3%A9xico" target="_blank" rel="noopener">Abrir ruta en Google Maps</a></article>
+<article id="local-santo-nino"><a class="mapa" style="background-image:url(mapa-santo-nino.jpg)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+31+1111%2C+Santo+Ni%C3%B1o%2C+31200+Chihuahua%2C+Chih.%2C+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Mapa del local Santo Niño. Abrir ruta en Google Maps"></a><h3>Santo Niño</h3><p class="dir">Calle 31 (C. 31) #1111, colonia Santo Niño, C.P. 31200, Chihuahua</p><p>Cerca del Parque Santo Niño.</p><p>Lunes a domingo, de 8:30 a 17:00 h<br>Teléfono por confirmar</p><a class="btn rojo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+31+1111%2C+Santo+Ni%C3%B1o%2C+31200+Chihuahua%2C+Chih.%2C+M%C3%A9xico" target="_blank" rel="noopener">Abrir ruta en Google Maps</a></article>
+<article id="local-cuauhtemoc"><a class="mapa" style="background-image:url(mapa-campo38.jpg)" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.86877%2C-106.74359" target="_blank" rel="noopener" aria-label="Mapa del local Cuauhtémoc. Abrir ruta en Google Maps"></a><h3>Cuauhtémoc</h3><p class="dir">Campo Menonita #38 (Steinreich), región de Cuauhtémoc, Chihuahua</p><p>Unos 50 km al norte de Ciudad Cuauhtémoc, cerca de la carretera Álvaro Obregón-Ojo de la Yegua.</p><p>Lunes a domingo, de 8:30 a 17:00 h<br>Teléfono por confirmar</p><a class="btn rojo" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.86877%2C-106.74359" target="_blank" rel="noopener">Abrir ruta en Google Maps</a></article>
+</div><p class="credito">Mapas © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.equipo{background:var(--azul);color:#fff}.equipo ul{list-style:none;margin:0;padding:0}
+.persona{text-align:center;width:230px;max-width:100%;margin:0 auto}
+.persona .cara{display:block;width:150px;height:150px;margin:0 auto 14px;border-radius:50%;background:#dbe4ff;border:5px solid #fff;overflow:hidden;position:relative}
+.cara img,.cara svg{display:block;width:100%;height:100%;object-fit:cover}
+.persona b{display:block;font-size:21px;font-weight:850;font-stretch:112%;line-height:1.15}.persona span{display:block;margin-top:5px;font-size:16px;line-height:1.35;color:#dbe4ff}
+.persona .cara{transition:transform .9s ease-in-out}.persona:hover .cara{transform:perspective(700px) rotateY(360deg)}
+.cara label{position:absolute;inset:0;cursor:pointer;display:flex;align-items:flex-end}.cara label span{width:100%;margin:0;background:#050b2cd9;color:#fff;font-size:14px;font-weight:700;line-height:1.2;padding:8px 6px 14px;text-align:center}
+.cara label:hover span{background:var(--rojo)}.cara input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.cara:focus-within{outline:3px solid #fff;outline-offset:3px}
+.quitar{background:none;color:#fff;text-decoration:underline;font-size:15px;font-weight:600;padding:4px 10px;min-height:44px}#aviso{margin-top:18px;font-weight:700}
+#recorte{margin:auto;width:min(400px,calc(100% - 32px));height:fit-content;border-radius:16px;padding:22px}#recorte h2{font-size:24px}#recorte p{font-size:16px;margin:8px 0 14px}
+#lienzo{display:block;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1;border-radius:50%;background:#dbe4ff;touch-action:none;cursor:grab}
+#recorte label{display:grid;gap:4px;margin:16px 0;font-weight:700}#zoom{width:100%;height:32px;accent-color:var(--rojo)}
+.jefe>.persona .cara{width:190px;height:190px;border-color:#ffcf6b}.jefe>.persona b{font-size:26px}
+@media(min-width:901px){#arbol{margin-top:36px}
+.jefe ul{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:64px;position:relative}
+.jefe ul::before{content:"";position:absolute;left:50%;top:-44px;height:22px;border-left:3px solid #fff}
+.jefe ul>li{position:relative}.jefe ul>li::before{content:"";position:absolute;top:-22px;left:0;right:0;height:22px;border-top:3px solid #fff}
+.jefe ul>li:first-child::before{left:50%}.jefe ul>li:last-child::before{right:50%}
+.jefe ul>li::after{content:"";position:absolute;top:-22px;left:50%;height:22px;border-left:3px solid #fff}
+.jefe ul ul .cara{width:120px;height:120px}}
+@media(max-width:900px){#arbol{margin-top:28px}.persona{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center;text-align:left;width:auto;margin:0}
+.persona .cara,.jefe>.persona .cara{width:92px;height:92px;margin:0;border-width:4px}.persona b,.jefe>.persona b{font-size:20px}
+.equipo ul ul{margin-left:20px;padding-left:20px;border-left:3px solid #ffffff80}.equipo ul ul li{padding-top:22px}}
+</style>
+<section class="equipo band" id="organigrama"><h2 class="con-logo"><img src="logo.png" alt="">Organigrama</h2><p id="aviso" role="status" hidden></p><ul id="arbol"></ul><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.final{background:var(--noche);color:#fff}.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.dos p{color:#dfe5ff;margin:16px 0 26px}dl{margin:0}dl div{display:grid;grid-template-columns:110px minmax(0,1fr);padding:15px 0;border-bottom:1px solid #ffffff3d}dt{font-weight:750}dd{margin:0;color:#c3cdf6}#tel a{display:block;width:fit-content;color:#fff;padding:9px 0}#tel{margin:-9px 0}dd a{color:#fff}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:64px;font-size:15px;color:#c3cdf6}footer .marca{font-size:19px}
+@media(max-width:640px){.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="final band" id="contacto"><div class="dos"><div><h2 class="con-logo"><img src="logo.png" alt="">¿Dudas antes de elegir?</h2><p>Cuéntanos para qué usas el celular y cuánto quieres gastar. Te ayudamos a escoger.</p><a class="btn rojo" id="wa" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+<dl><div><dt>WhatsApp</dt><dd id="tel"></dd></div><div><dt>Locales</dt><dd><a href="#ubicacion">Francisco Villa, Centro, Santo Niño y Cuauhtémoc</a></dd></div><div><dt>Horario</dt><dd>Lunes a domingo, de 8:30 a 17:00 h</dd></div><div><dt>Redes</dt><dd>Facebook y WhatsApp</dd></div></dl></div>
+<a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+
+<style>
+.jugada{background:var(--noche);color:#fff;overflow:hidden}.jugada h2{font-size:clamp(28px,3.4vw,44px);text-align:center;padding:clamp(24px,3vw,40px) 16px 0;max-width:1240px;margin:auto}.escena{--h:clamp(400px,64vh,700px);display:block;height:var(--h);width:min(100%,calc(var(--h)*1.774));margin:clamp(18px,2.4vw,32px) auto 0;object-fit:cover;object-position:52% 50%}
+@media(min-width:800px){.escena{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+.cierre{background:var(--noche);color:#fff;padding-block:28px}.cierre footer{margin-top:0}
+</style>
+<section class="jugada" id="jugada"><h2>TU PRÓXIMO CELULAR JUEGA CON MAGNACEL</h2><video class="escena" id="jugador" src="jugador.mp4" poster="jugador.jpg" muted loop playsinline preload="metadata" aria-label="Futbolista con playera blanca de Magnacel y short negro dominando un balón en un estadio lleno"></video></section>
+<style>
+#videos[hidden]{display:none}.subir{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}.subir label{position:relative;overflow:hidden}.subir input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;width:100%;height:100%}.subir label:focus-within{outline:3px solid #4d8dff;outline-offset:3px}
+#clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 24px;margin-top:30px}#clips:empty{display:none}
+#clips video{display:block;width:100%;aspect-ratio:16/9;background:var(--noche);border-radius:12px;object-fit:contain}#clips h3{margin-top:14px}#clips .quitar{color:var(--tinta);padding-left:0}
+#aviso-v{margin-top:16px;font-weight:700}
+#nuevo{margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;border-radius:16px;padding:22px}#nuevo h2{font-size:24px}#nuevo video{display:block;width:100%;max-height:44vh;background:var(--noche);border-radius:10px;margin:14px 0}#nuevo label{display:grid;gap:6px;font-weight:700;margin-bottom:16px}#titulo{font:inherit;font-size:16px;min-height:46px;border:2px solid var(--tinta);border-radius:8px;padding:0 12px;width:100%;color:var(--tinta);background:#fff}
+</style>
+<section class="band" id="videos" hidden><h2 class="con-logo"><img src="logo.png" alt="">Videos de Magnacel</h2>
+<div class="subir" id="subir" hidden><label class="btn rojo">Agregar video<input type="file" id="archivo-video" accept="video/mp4,video/webm" aria-label="Agregar video"></label><span class="nota">MP4 o WebM, hasta 30 MB. Solo tú ves este botón.</span></div>
+<p id="aviso-v" role="status" hidden></p><div id="clips"></div><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
+<div class="cierre band"><footer><a class="marca" href="#inicio"><img src="logo.png" alt="">Magnacel</a><span>Venta de celulares desde 2021</span></footer></div>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;color:var(--tinta);background:#fff}dialog::backdrop{background:#050b2cb3}
+.caja{padding:22px;min-height:100%;display:flex;flex-direction:column}.caja header{all:unset;display:flex;justify-content:space-between;align-items:center}.caja h2{font-size:30px}
+.gris{background:#e9edfb;color:var(--tinta)}#items{flex:1;margin:16px 0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:16px 0;border-bottom:1px solid #d5dbf2}
+.cant{display:flex;align-items:center;gap:12px}.cant button{width:44px;padding:0;background:#e9edfb;color:var(--tinta)}
+#promo{background:#ffcf6b;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:16px}#promo div{display:flex;justify-content:space-between;gap:10px;font-weight:750}
+.total{display:flex;justify-content:space-between;font-size:24px;font-weight:850;margin-bottom:14px}.caja .rojo{width:100%}.caja .rojo[hidden]{display:none}
+</style>
+<dialog id="recorte" aria-labelledby="tr"><h2 id="tr">Centra la foto</h2><p>Arrastra la foto para mover la cara al centro.</p><canvas id="lienzo" width="600" height="600"></canvas>
+<label for="zoom">Acercar<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label><div class="fila"><button class="rojo" id="guardar">Guardar foto</button><button class="gris" id="cancelar">Cancelar</button></div></dialog>
+
+<dialog id="nuevo" aria-labelledby="tn"><h2 id="tn">Agregar video</h2><video id="previa" controls muted playsinline></video><label for="titulo">Título del video<input id="titulo" maxlength="80" autocomplete="off"></label><div class="fila"><button class="rojo" id="guardar-v">Guardar video</button><button class="gris" id="cancelar-v">Cancelar</button></div></dialog>
+
+<dialog id="carro" aria-labelledby="tc"><div class="caja"><header><h2 id="tc">Tu carrito</h2><button class="gris" id="cerrar">Cerrar</button></header><div id="items"></div><div id="promo" hidden></div><div class="total"><span>Total</span><span id="total"></span></div><a class="btn rojo" id="enviar" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></div></dialog>
+
+<script>{
+// ===== DATOS DE LA TIENDA: editar aquí =====
+const WHATSAPP = '526142222222';   // recibe los pedidos; código de país + número, solo dígitos
+const WHATSAPP_2 = '526144444444'; // segundo número, solo en contacto
+const MONEDA = '$';
+const OFERTA_ACTIVA = true;     // poner false cuando se agoten las existencias
+const OFERTA_FIN = [2027,3,10]; // último día de la oferta: año, mes, día
+const MUSICA = 'cancion-magnacel.mp3';        // archivo de audio propio o con licencia, ej. 'cancion.mp3'; vacío = ritmo original de congas
+const POS = {
+  ataque:{t:'Delantero Matón',d:'Potencia para juegos y trabajo pesado',c:'#d0142c'},
+  medio:{t:'Medio Campo Mágico',d:'Equilibrio entre precio y rendimiento',c:'#e8ecfa'},
+  defensa:{t:'Defensa Impasable',d:'Batería que aguanta todo el partido',c:'#1a2147'},
+  banca:{t:'Titular económico',d:'Lo esencial al menor precio',c:'#ffcf6b'},
+  lujo:{t:'Banca de Lujo',soloCatalogo:true}}; // soloCatalogo: no sale en la cancha de "Elige por uso"
+const EQUIPOS = [
+  {id:1,n:'Gama alta 512 GB',p:'ataque',d:'Pantalla de 6.8", 12 GB de RAM, 5G',$:2899,c:'#1a2147',l:3},
+  {id:2,n:'Gama media 5G 256 GB',p:'medio',d:'Pantalla de 6.6", 8 GB de RAM, 5G',$:2189,c:'#7fa4ff',l:2},
+  {id:3,n:'Batería grande 128 GB',p:'defensa',d:'Batería de 6000 mAh, 6 GB de RAM',$:2049,c:'#d0142c',l:2},
+  {id:4,n:'Económico 64 GB',p:'banca',d:'Pantalla de 6.5", 4 GB de RAM',$:1919,c:'#ffcf6b',l:1},
+  {id:5,n:'Gama alta 256 GB',p:'ataque',d:'Pantalla de 6.3", 12 GB de RAM, 5G',$:2679,c:'#e8ecfa',l:3},
+  {id:6,n:'Gama media 128 GB',p:'medio',d:'Pantalla de 6.5", 6 GB de RAM',$:2079,c:'#1a2147',l:2},
+  {id:7,n:'Resistente 256 GB',p:'defensa',d:'Batería de 7000 mAh, cuerpo reforzado',$:2129,c:'#56608a',l:2},
+  {id:8,n:'Económico 128 GB',p:'banca',d:'Pantalla de 6.6", 4 GB de RAM',$:1949,c:'#7fa4ff',l:1},
+  {id:9,n:'Lujo edición dorada 1 TB',p:'lujo',d:'Pantalla de 6.9", 16 GB de RAM, 5G',$:3299,c:'#d9b25f',l:3},
+  {id:10,n:'Lujo edición perla 512 GB',p:'lujo',d:'Pantalla de 6.7", 16 GB de RAM, 5G',$:3099,c:'#f4f1ea',l:3},
+  {id:11,n:'Tablet 1 TB',p:'ataque',d:'Pantalla de 10", 16 GB de RAM, 5G',$:3444,c:'#1a2147',tablet:true}]; // tablet:true = no cuenta para la oferta de celulares
+// Las fotos se agregan desde la propia página (solo quien puede editarla) y se guardan en fotos/ y fotos.json
+const EQUIPO = {id:'fredy',n:'Fredy Magnate',p:'Director Ejecutivo Magnacel',a:[
+  {id:'lonches',n:'Licenciado Lonches',p:'Mercadotecnia y Publicidad',a:[
+    {id:'valdino',n:'DJ Valdino Du Nacimento',p:'Asesor de Imagen de la Marca'}]},
+  {id:'chita',n:'Chita Trevizo',p:'Gerente General Magnacel',a:[
+    {id:'gaviota',n:'Gaviota III',p:'Vendedor Autorizado Sur',a:[
+      {id:'sabochi',n:'Sabochi Juanito',p:'Vendedor Zona Serrana'}]},
+    {id:'danny',n:'Danny Magna',p:'Vendedor'}]},
+  {id:'xavi',n:'Xavi Leyenda',p:'Servicio al Cliente, Asuntos Legales y RH'}]};
+// ===========================================
+const $=i=>document.getElementById(i),din=n=>MONEDA+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+let k=0;
+const tel=(c,l=2)=>{const g='g'+k++;return `<svg viewBox="0 0 190 230" aria-hidden="true"><defs><linearGradient id="${g}" x2="1" y2="1"><stop stop-color="#2459ff"/><stop offset=".55" stop-color="#3a1579"/><stop offset="1" stop-color="#d0142c"/></linearGradient><clipPath id="${g}c"><rect x="83" y="25" width="92" height="194" rx="11"/></clipPath></defs>
+<rect x="14" y="8" width="102" height="206" rx="17" fill="${c}" stroke="#0a1030" stroke-width="2"/><path d="M20 26q0-12 12-12h30L20 120z" fill="#fff" opacity=".22"/>
+<rect x="23" y="18" width="25" height="${12+l*23}" rx="12" fill="#0a1030"/>${Array.from({length:l},(_,i)=>`<circle cx="35.500" cy="${35.5+i*23}" r="8" fill="#27336b"/><circle cx="33" cy="${33+i*23}" r="2.500" fill="#9db7ff"/>`).join('')}
+<rect x="78" y="20" width="102" height="204" rx="17" fill="#0a1030" stroke="#6f7bb0" stroke-width="1.500"/><g clip-path="url(#${g}c)"><rect x="83" y="25" width="92" height="194" fill="url(#${g})"/><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5"><circle cx="150" cy="190" r="66"/><path d="M84 170q50 50 120 12M96 144q46 44 110 14M112 240q0-70 40-116"/></g></g><circle cx="129" cy="35" r="3.500" fill="#0a1030"/></svg>`};
+const oferta=OFERTA_ACTIVA&&new Date()<new Date(OFERTA_FIN[0],OFERTA_FIN[1]-1,OFERTA_FIN[2]+1);
+if(!oferta){$('ofertas').hidden=true;document.querySelector('nav [href="#ofertas"]').hidden=true}
+// Organigrama y fotos
+let fotos={},vista={},edita=false,art=null,foto=null;
+const nodo=(e,c='')=>{const u=vista[e.id]||fotos[e.id];return `<li class="${c}"><div class="persona"><div class="cara">${u?`<img src="${u}" alt="Foto de ${e.n}">`:`<svg viewBox="0 0 100 100" role="img" aria-label="Espacio para la foto de ${e.n}"><circle cx="50" cy="40" r="18" fill="#7f97dd"/><path d="M14 104c0-26 16-38 36-38s36 12 36 38z" fill="#7f97dd"/></svg>`}${edita?`<label><span>${u?'Cambiar':'Agregar foto'}</span><input type="file" id="foto-${e.id}" accept="image/*" data-foto="${e.id}" aria-label="${u?'Cambiar':'Agregar'} foto de ${e.n}"></label>`:''}</div><div><b>${e.n}</b><span>${e.p}</span>${edita&&u?`<button class="quitar" data-quitar="${e.id}" aria-label="Quitar foto de ${e.n}">Quitar foto</button>`:''}</div></div>${e.a?`<ul>${e.a.map(x=>nodo(x)).join('')}</ul>`:''}</li>`};
+const arbol=()=>{$('arbol').innerHTML=nodo(EQUIPO,'jefe')};
+const avisa=t=>{$('aviso').textContent=t;$('aviso').hidden=!t};
+arbol();
+fetch('fotos.json',{cache:'no-store'}).then(x=>x.ok?x.json():{}).then(j=>{for(const [i,u] of Object.entries(j))if(/^fotos\/[\w-]+\.jpg$/.test(u))fotos[i]=u;arbol()}).catch(()=>{});
+(async()=>{const c=window.claude;if(!c?.use)return;const [u,a]=await Promise.all([c.use('user'),c.use('artifact')]);if(a&&u&&await u.canEdit()){art=a;edita=true;arbol();clips()}})().catch(()=>{});
+const guarda=async(id,blob)=>{
+  const antes=fotos[id],nuevas={...fotos},cambios={};
+  if(blob){nuevas[id]=`fotos/${id}-${Date.now()}.jpg`;cambios[nuevas[id]]=blob}else delete nuevas[id];
+  if(antes)cambios[antes]=null;
+  cambios['fotos.json']=JSON.stringify(nuevas);
+  avisa('Guardando…');
+  try{await art.publish(cambios);fotos=nuevas;if(blob)vista[id]=URL.createObjectURL(blob);else delete vista[id];arbol();avisa(blob?'Foto guardada.':'Foto quitada.');return true}
+  catch(e){avisa({conflict:'La página cambió mientras guardabas. Se va a actualizar; intenta otra vez.',capability_disabled:'Aquí no se puede guardar la foto. Si la página ya es pública, envíala a Claude en el chat para agregarla.',not_writer:'Solo quien puede editar la página puede cambiar fotos.',not_granted:'Solo quien puede editar la página puede cambiar fotos.'}[e?.code]||'No se pudo guardar la foto. Intenta otra vez.');return false}};
+const dibuja=()=>{const {img,x,y}=foto,k=600/Math.min(img.naturalWidth,img.naturalHeight)*+$('zoom').value,w=img.naturalWidth*k,h=img.naturalHeight*k;
+  foto.x=Math.min(w/2-300,Math.max(300-w/2,x));foto.y=Math.min(h/2-300,Math.max(300-h/2,y));
+  const g=$('lienzo').getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,600,600);g.drawImage(img,300-w/2+foto.x,300-h/2+foto.y,w,h)};
+document.addEventListener('change',e=>{const id=e.target.dataset?.foto,f=e.target.files?.[0];if(!id||!f)return;e.target.value='';
+  const img=new Image();img.onload=()=>{foto={id,img,x:0,y:0};$('zoom').value=1;avisa('');dibuja();$('recorte').showModal()};
+  img.onerror=()=>avisa('No se pudo abrir esa imagen. Usa una foto JPG o PNG.');img.src=URL.createObjectURL(f)});
+$('zoom').oninput=e=>{const z=+e.target.value/(foto.z||1);foto.x*=z;foto.y*=z;foto.z=+e.target.value;dibuja()};
+// Sección Videos: los sube quien puede editar la página; se guardan en videos/ y videos.json
+let videos=[],local={},nuevo=null;
+const avisaV=t=>{$('aviso-v').textContent=t;$('aviso-v').hidden=!t};
+const clips=()=>{
+  const ver=edita||videos.length>0;$('videos').hidden=!ver;$('ir-videos').hidden=!ver;$('subir').hidden=!edita;
+  $('clips').replaceChildren(...videos.map(v=>{const a=document.createElement('article'),m=document.createElement('video'),h=document.createElement('h3');
+    Object.assign(m,{src:local[v.id]?.v||v.v,controls:true,playsInline:true,preload:v.p?'none':'metadata'});if(v.p)m.poster=local[v.id]?.p||v.p;m.setAttribute('aria-label',v.t);h.textContent=v.t;a.append(m,h);
+    if(edita){const b=document.createElement('button');b.className='quitar';b.dataset.quitarVideo=v.id;b.textContent='Quitar video';b.setAttribute('aria-label','Quitar video '+v.t);a.append(b)}return a}))};
+fetch('videos.json',{cache:'no-store'}).then(x=>x.ok?x.json():[]).then(j=>{videos=j.filter(v=>/^videos\/[\w-]+\.(mp4|webm)$/.test(v.v)&&(!v.p||/^videos\/[\w-]+\.jpg$/.test(v.p)));clips()}).catch(()=>{});
+const guardaV=async(lista,cambios,ok)=>{
+  avisaV('Guardando… Puede tardar unos minutos. No cierres la página.');
+  try{await art.publish({...cambios,'videos.json':JSON.stringify(lista)});videos=lista;clips();avisaV(ok);return true}
+  catch(e){avisaV({conflict:'La página cambió mientras guardabas. Se va a actualizar; intenta otra vez.',too_large:'El video pesa demasiado para guardarlo desde aquí. Envíalo a Claude en el chat para reducirlo y agregarlo.',capability_disabled:'Aquí no se puede guardar el video. Si la página ya es pública, envíalo a Claude en el chat para agregarlo.'}[e?.code]||'No se pudo guardar el video. Intenta otra vez o envíalo a Claude en el chat.');return false}};
+$('archivo-video').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;avisaV('');
+  if(!/^video\/(mp4|webm)$/.test(f.type))return avisaV('Ese formato no se ve en todos los celulares. Usa un MP4, o envíalo a Claude en el chat para convertirlo.');
+  if(f.size>30*1048576)return avisaV(`Ese video pesa ${Math.round(f.size/1048576)} MB y el límite es 30 MB. Envíalo a Claude en el chat para reducirlo.`);
+  nuevo={f,u:URL.createObjectURL(f)};const v=$('previa');v.onerror=()=>{if(!nuevo)return;$('nuevo').close();avisaV('No se pudo abrir ese video. Envíalo a Claude en el chat para convertirlo.')};
+  v.onloadedmetadata=()=>{v.currentTime=Math.min(1,v.duration/3)};v.src=nuevo.u;$('titulo').value=f.name.replace(/\.\w+$/,'').replace(/[_-]+/g,' ').slice(0,80);$('nuevo').showModal()};
+$('cancelar-v').onclick=()=>$('nuevo').close();
+$('nuevo').addEventListener('close',()=>{$('previa').pause()});
+$('guardar-v').onclick=async()=>{
+  const v=$('previa'),t=$('titulo').value.trim();if(!t){$('titulo').focus();return}
+  const id='v'+Date.now(),x=nuevo.f.type==='video/webm'?'webm':'mp4',item={id,t,v:`videos/${id}.${x}`},cambios={[item.v]:nuevo.f};local[id]={v:nuevo.u};
+  try{const c=document.createElement('canvas'),k=Math.min(1,960/v.videoWidth);c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    const b=await new Promise(z=>c.toBlob(z,'image/jpeg',.82));if(b){item.p=`videos/${id}.jpg`;cambios[item.p]=b;local[id].p=URL.createObjectURL(b)}}catch{}
+  $('nuevo').close();$('archivo-video').disabled=true;await guardaV([...videos,item],cambios,'Video guardado.');$('archivo-video').disabled=false};
+$('clips').addEventListener('click',e=>{const b=e.target.closest('[data-quitar-video]');if(!b)return;
+  if(!b.dataset.seguro){b.dataset.seguro=1;b.textContent='Toca otra vez para quitarlo';setTimeout(()=>{delete b.dataset.seguro;b.textContent='Quitar video'},4000);return}
+  const v=videos.find(x=>x.id===b.dataset.quitarVideo);b.disabled=true;guardaV(videos.filter(x=>x!==v),{[v.v]:null,...(v.p?{[v.p]:null}:{})},'Video quitado.').then(()=>{b.disabled=false})});
+// Al reproducir cualquier video con controles se apaga la música; solo vuelve si el visitante toca el botón
+const conControles=()=>[...document.querySelectorAll('#clips video,#previa')];
+document.addEventListener('play',e=>{if(!e.target.matches?.('#clips video,#previa'))return;clip=true;boton(false);calla();for(const m of conControles())if(m!==e.target)m.pause()},true);
+for(const t of ['pause','ended'])document.addEventListener(t,()=>{clip=conControles().some(m=>!m.paused&&!m.ended)},true);
+let arrastre=null;
+$('lienzo').onpointerdown=e=>{arrastre=[e.clientX,e.clientY];$('lienzo').setPointerCapture(e.pointerId)};
+$('lienzo').onpointermove=e=>{if(!arrastre)return;const k=600/$('lienzo').clientWidth;foto.x+=(e.clientX-arrastre[0])*k;foto.y+=(e.clientY-arrastre[1])*k;arrastre=[e.clientX,e.clientY];dibuja()};
+$('lienzo').onpointerup=$('lienzo').onpointercancel=()=>{arrastre=null};
+$('cancelar').onclick=()=>$('recorte').close();
+$('guardar').onclick=()=>{const b=$('guardar');b.disabled=true;$('lienzo').toBlob(async x=>{await guarda(foto.id,x);b.disabled=false;$('recorte').close()},'image/jpeg',.88)};
+$('arbol').addEventListener('click',e=>{const b=e.target.closest('[data-quitar]');if(b){b.disabled=true;guarda(b.dataset.quitar,null).then(()=>{b.disabled=false})}});
+const tableta=c=>{const g='g'+k++;return `<svg viewBox="0 0 190 230" aria-hidden="true"><defs><linearGradient id="${g}" x2="1" y2="1"><stop stop-color="#2459ff"/><stop offset=".55" stop-color="#3a1579"/><stop offset="1" stop-color="#d0142c"/></linearGradient><clipPath id="${g}c"><rect x="28" y="21" width="146" height="192" rx="7"/></clipPath></defs>
+<rect x="8" y="4" width="158" height="212" rx="15" fill="${c}" stroke="#6f7bb0" stroke-width="1.500"/><rect x="18" y="10" width="166" height="214" rx="15" fill="#0a1030" stroke="#6f7bb0" stroke-width="1.500"/>
+<g clip-path="url(#${g}c)"><rect x="28" y="21" width="146" height="192" fill="url(#${g})"/><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6"><circle cx="128" cy="172" r="84"/><path d="M34 146q70 62 160 14M50 112q66 54 150 18M84 236q-4-90 50-150"/></g></g><circle cx="101" cy="15.500" r="2" fill="#5a6cb0"/></svg>`};
+let filtro='',carro={};
+try{carro=JSON.parse(localStorage.getItem('magnacel-carro'))||{}}catch{}
+const link=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+$('seis').innerHTML=['#1a2147','#7fa4ff','#d0142c','#e8ecfa','#56608a','#ffcf6b'].map((c,i)=>`<li>${tel(c)}${i<5?i+1:'6.º a mitad'}</li>`).join('');
+$('campo').innerHTML=Object.entries(POS).filter(([,p])=>!p.soloCatalogo).map(([i,p])=>`<button data-f="${i}">${tel(p.c)}${p.t}<small>${p.d}</small></button>`).join('');
+const lista=()=>{
+  $('filtros').innerHTML=[['','Todos'],...Object.entries(POS).map(([i,p])=>[i,p.t])].map(([i,t])=>`<button data-f="${i}" aria-pressed="${i===filtro}">${t}</button>`).join('');
+  const o=+$('orden').value,fondo={ataque:'#ffd9dc',medio:'#dbe4ff',defensa:'#e4e6f0',banca:'#ffefcc',lujo:'#0a1030'};
+  $('lista').innerHTML=EQUIPOS.filter(e=>!filtro||e.p===filtro).sort((a,b)=>o*(a.$-b.$)).map(e=>`<article><div class="foto" style="background:${fondo[e.p]}">${e.tablet?tableta(e.c):tel(e.c,e.l)}</div><h3>${e.n}</h3><p>${e.d}</p><div class="pie"><b>${din(e.$)}</b><button class="rojo" data-mas="${e.id}" aria-label="Agregar ${e.n}">Agregar</button></div></article>`).join('')};
+const pinta=()=>{
+  const it=EQUIPOS.filter(e=>carro[e.id]),cel=it.filter(e=>!e.tablet),n=cel.reduce((s,e)=>s+carro[e.id],0);
+  // Oferta: con 6 o más celulares, el de menor precio va a mitad (una vez por pedido); desde 5 se incluye la membresía
+  const desc=oferta&&n>=6?Math.min(...cel.map(e=>e.$))/2:0,tot=it.reduce((s,e)=>s+e.$*carro[e.id],0)-desc;
+  $('promo').innerHTML=n>=6?`<div><span>6.º celular a mitad de precio</span><b>−${din(desc)}</b></div>Incluye membresía de 6 meses en Xavis Bar (mayores de 18 años). Solo comprando en Calle Rubén Jaramillo #95.`:n===5?'Ya tienes la membresía de 6 meses en Xavis Bar. Agrega un celular más y el de menor precio te queda a mitad. Solo comprando en Calle Rubén Jaramillo #95.':n?`Te ${n===4?'falta 1 celular':`faltan ${5-n} celulares`} para activar la oferta. Solo comprando en Calle Rubén Jaramillo #95.`:'';
+  $('promo').hidden=!n||!oferta;
+  $('cuenta').textContent=it.reduce((s,e)=>s+carro[e.id],0);$('total').textContent=din(tot);
+  $('items').innerHTML=it.map(e=>`<div class="item"><div><b>${e.n}</b><br>${din(e.$)}</div><div class="cant"><button data-menos="${e.id}" aria-label="Quitar uno de ${e.n}">−</button>${carro[e.id]}<button data-mas="${e.id}" aria-label="Agregar uno de ${e.n}">+</button></div></div>`).join('')||'<p>Tu carrito está vacío. Agrega un celular del catálogo para armar tu pedido.</p>';
+  $('enviar').hidden=!it.length;
+  $('enviar').href=link('Hola Magnacel, quiero hacer este pedido:\n'+it.map(e=>`${carro[e.id]} x ${e.n}: ${din(e.$*carro[e.id])}`).join('\n')+(desc?`\nOferta, 6.º celular a mitad de precio: -${din(desc)}`:'')+(oferta&&n>=5?'\nIncluye membresía de 6 meses en Xavis Bar (mayores de 18 años)\nOferta válida comprando en el local de Calle Rubén Jaramillo #95':'')+`\nTotal: ${din(tot)}`);
+  try{localStorage.setItem('magnacel-carro',JSON.stringify(carro))}catch{}};
+const cierra=x=>document.querySelectorAll('[data-sub]').forEach(b=>{if(b!==x){b.setAttribute('aria-expanded',false);$(b.dataset.sub).hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
+document.addEventListener('click',ev=>{const m=ev.target.closest('[data-sub]');cierra(m);if(m){const p=$(m.dataset.sub);p.hidden=!p.hidden;m.setAttribute('aria-expanded',!p.hidden)}
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if('f' in d){filtro=d.f;const c=b.closest('#campo,.sub');lista();if(c)$('equipos').scrollIntoView();else document.querySelector(`#filtros [data-f="${filtro}"]`).focus()}
+  if(d.mas){carro[d.mas]=(carro[d.mas]||0)+1;pinta();if(!$('carro').open)$('carro').showModal()}
+  if(d.menos){if(!--carro[d.menos])delete carro[d.menos];pinta()}});
+$('orden').onchange=lista;$('abrir').onclick=()=>$('carro').showModal();$('cerrar').onclick=()=>$('carro').close();
+$('carro').onclick=e=>{if(e.target===$('carro'))$('carro').close()};
+$('wa').href=link('Hola Magnacel, quiero ayuda para elegir un celular.');$('tel').innerHTML=[WHATSAPP,WHATSAPP_2].filter(Boolean).map(n=>`<a href="https://wa.me/${n}" target="_blank" rel="noopener">${n.slice(-10).replace(/(...)(...)(..)(..)/,'$1 $2 $3 $4')}</a>`).join('')||'Por confirmar';
+// Música: empieza con el primer clic del visitante (los navegadores bloquean el sonido automático)
+let ac,sal,ruido,reloj,paso=0,sig=0,suena=false,clip=false; // clip: hay un video con controles reproduciéndose
+const pista=MUSICA?Object.assign(new Audio(),{loop:true,volume:.5,preload:'none',src:MUSICA}):null;
+const golpe=(t,f,v,dur)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f*1.5,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(sal);o.start(t);o.stop(t+dur)};
+const roce=(t,f,v,dur)=>{const n=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();n.buffer=ruido;q.type='bandpass';q.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(q).connect(g).connect(sal);n.start(t);n.stop(t+dur)};
+const nota=(p,t)=>{const c=p%16,vuelta=p>>4&3;
+  roce(t,7000,c%4===2?.16:.07,.05);
+  if([0,3,6,10,12].includes(c))golpe(t,1900,.1,.05);
+  if([4,11].includes(c)){roce(t,1700,.5,.07);golpe(t,330,.22,.09)}
+  if([6,7,14,15].includes(c))golpe(t,c%2?196:220,.45,.24);
+  if([0,8].includes(c))golpe(t,130,.4,.3);
+  if([0,6,12].includes(c))golpe(t,[55,55,73,82][vuelta],.5,.32);
+  if(vuelta===3&&c>11)golpe(t,250+c*8,.3,.14)};
+const agenda=()=>{while(sig<ac.currentTime+.25){nota(paso++,sig);sig+=60/118/4}};
+const parar=()=>{clearInterval(reloj);if(pista)pista.pause();else if(ac)ac.suspend()};
+const tocar=async()=>{
+  if(clip)return;
+  if(MUSICA){pista.muted=false;return pista.play()}
+  if(!ac){ac=new AudioContext();sal=ac.createGain();sal.gain.value=.45;sal.connect(ac.destination);ruido=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  await ac.resume();sig=Math.max(sig,ac.currentTime+.05);clearInterval(reloj);reloj=setInterval(agenda,60);agenda()};
+// Al llegar al futbolista se corta la música y suena la frase; al salir de esa sección la música continúa
+const frase=new Audio('frase.mp3');frase.preload='auto';let enJugada=false;
+const estadio=new Audio('estadio.mp3');estadio.loop=true; // ambiente, ya grabado a volumen bajo
+// La primera vez, antes de la canción suena la frase; al terminar empieza la música
+let saludo=false;
+frase.addEventListener('ended',()=>{if(suena&&!enJugada&&!clip&&!document.hidden)tocar().catch(()=>boton(false))});
+const suene=()=>{
+  if(clip)return Promise.resolve();
+  if(!enJugada){if(saludo)return tocar();saludo=true;frase.muted=false;frase.currentTime=0;return frase.play().catch(()=>suena&&!enJugada?tocar():0)}
+  saludo=true;parar();estadio.play().catch(()=>{});frase.currentTime=0;return frase.play()};
+const calla=()=>{parar();frase.pause();estadio.pause()};
+const boton=v=>{suena=v;$('musica').setAttribute('aria-pressed',v);$('musica').setAttribute('aria-label',v?'Pausar música':'Activar música')};
+$('musica').onclick=()=>{if(suena){boton(false);calla()}else{for(const m of document.querySelectorAll('#clips video,#previa'))m.pause();clip=false;boton(true);suene().catch(()=>boton(false))}};
+const llegada=new IntersectionObserver(l=>{const x=l.at(-1).intersectionRatio,antes=enJugada;enJugada=enJugada?x>.2:x>=.55;
+  if(antes===enJugada)return;
+  const j=$('jugador');if(!enJugada)j.pause();else if(!matchMedia('(prefers-reduced-motion:reduce)').matches){j.currentTime=0;j.play().catch(()=>{})}
+  if(!suena)return;if(!enJugada){frase.pause();estadio.pause()}suene().catch(()=>{})},{threshold:[0,.2,.55,.8]});
+llegada.observe($('jugada'));
+// iPhone solo deja sonar después lo que se activó en un clic: se preparan aquí, sin que se oigan
+document.addEventListener('click',()=>{for(const a of enJugada?[pista]:[estadio,pista]){if(!a)continue;a.muted=true;a.play().then(()=>{if(a===pista?!suena||clip||enJugada||!frase.paused:!enJugada){a.pause();a.currentTime=0}a.muted=false}).catch(()=>{a.muted=false})}},{once:true,capture:true});
+// El primer clic en cualquier parte de la página enciende la música; después manda el botón
+document.addEventListener('click',e=>{if(!suena&&!clip&&!e.target.closest('#musica,#clips video,#previa'))$('musica').click()},{once:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(suena){if(document.hidden)calla();else if(!enJugada&&!clip)tocar().catch(()=>boton(false))}});
+const centra=new ResizeObserver(l=>l.forEach(e=>e.target.style.backgroundPositionX=e.contentRect.width/2-389+'px'));document.querySelectorAll('.mapa').forEach(m=>centra.observe(m));
+lista();pinta();
+// El logo de la portada gira al abrir y luego cada 15 segundos, solo mientras está a la vista
+const GIRO_CADA = 15; // segundos
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const v=$('intro');v.play().catch(()=>{});
+  setInterval(()=>{const c=v.getBoundingClientRect();if(document.hidden||c.bottom<80||c.top>innerHeight)return;
+    v.style.opacity=0;setTimeout(()=>{v.currentTime=0;v.play().catch(()=>{});v.style.opacity=1},350)},GIRO_CADA*1000)}
+}</script></body></html>
