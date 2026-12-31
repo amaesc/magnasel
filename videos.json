@@ -1,1 +1,4 @@
-[]
+[
+  {"id": "logo", "t": "El logo de Magnacel", "v": "videos/logo-magnacel.mp4", "p": "videos/logo-magnacel.jpg"},
+  {"id": "balon", "t": "Dominando el balón con Magnacel", "v": "videos/dominando-el-balon.mp4", "p": "videos/dominando-el-balon.jpg"}
+]
