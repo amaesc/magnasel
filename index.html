@@ -161,7 +161,7 @@ select{font:inherit;font-size:16px;min-height:46px;border:2px solid var(--tinta)
 <style>
 .final{background:var(--noche);color:#fff}.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
 .dos p{color:#dfe5ff;margin:16px 0 26px}dl{margin:0}dl div{display:grid;grid-template-columns:110px minmax(0,1fr);padding:15px 0;border-bottom:1px solid #ffffff3d}dt{font-weight:750}dd{margin:0;color:#c3cdf6}#tel a{display:block;width:fit-content;color:#fff;padding:9px 0}#tel{margin:-9px 0}dd a{color:#fff}
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:64px;font-size:15px;color:#c3cdf6}footer .marca{font-size:19px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:64px;font-size:15px;color:#c3cdf6}footer .marca{font-size:19px}#visitas[hidden]{display:none}#visitas{background:#ffffff1f;color:#fff;border-radius:8px;padding:8px 14px;font-size:16px}#visitas b{font-weight:850;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.dos{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="final band" id="contacto"><div class="dos"><div><h2 class="con-logo"><img src="logo.png" alt="">¿Dudas antes de elegir?</h2><p>Cuéntanos para qué usas el celular y cuánto quieres gastar. Te ayudamos a escoger.</p><a class="btn rojo" id="wa" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
@@ -184,7 +184,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:64px;f
 <section class="band" id="videos" hidden><h2 class="con-logo"><img src="logo.png" alt="">Videos de Magnacel</h2>
 <div class="subir" id="subir" hidden><label class="btn rojo">Agregar video<input type="file" id="archivo-video" accept="video/mp4,video/webm" aria-label="Agregar video"></label><span class="nota">MP4 o WebM, hasta 30 MB. Solo tú ves este botón.</span></div>
 <p id="aviso-v" role="status" hidden></p><div id="clips"></div><a class="btn volver" href="#inicio">Volver a la página principal</a></section>
-<div class="cierre band"><footer><a class="marca" href="#inicio"><img src="logo.png" alt="">Magnacel</a><span>Venta de celulares desde 2021</span></footer></div>
+<div class="cierre band"><footer><a class="marca" href="#inicio"><img src="logo.png" alt="">Magnacel</a><span>Venta de celulares desde 2021</span><span id="visitas" hidden>Visitantes: <b id="total-visitas"></b></span></footer></div>
 
 <style>
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;color:var(--tinta);background:#fff}dialog::backdrop{background:#050b2cb3}
@@ -302,6 +302,18 @@ $('clips').addEventListener('click',e=>{const b=e.target.closest('[data-quitar-v
 const conControles=()=>[...document.querySelectorAll('#clips video,#previa')];
 document.addEventListener('play',e=>{if(!e.target.matches?.('#clips video,#previa'))return;clip=true;boton(false);calla();for(const m of conControles())if(m!==e.target)m.pause()},true);
 for(const t of ['pause','ended'])document.addEventListener(t,()=>{clip=conControles().some(m=>!m.paused&&!m.ended)},true);
+// Contador de visitantes: una visita al día por navegador. Solo se guarda el total, ningún dato de la persona.
+// La clave es la pública de Supabase; no da acceso a nada más que a esta función.
+const CONTADOR={url:'https://rdbidhtipfwgzbkiknom.supabase.co/rest/v1/rpc/visitas',clave:'sb_publishable_yz5meJmocZvaexc6bnZfZw_g49iE5da'};
+(async()=>{
+  if(!location.hostname.endsWith('github.io'))return; // no cuenta pruebas ni la vista de Claude
+  const d=new Date(),hoy=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let visto='';
+  try{visto=localStorage.getItem('magnacel-visita')}catch{}
+  const x=await fetch(CONTADOR.url,{method:'POST',headers:{apikey:CONTADOR.clave,'Content-Type':'application/json'},body:JSON.stringify({sumar:visto!==hoy})});
+  if(!x.ok)return;const n=Number(await x.json());if(!Number.isFinite(n)||n<1)return;
+  try{localStorage.setItem('magnacel-visita',hoy)}catch{}
+  $('total-visitas').textContent=n.toLocaleString('es-MX');$('visitas').hidden=false;
+})().catch(()=>{});
 let arrastre=null;
 $('lienzo').onpointerdown=e=>{arrastre=[e.clientX,e.clientY];$('lienzo').setPointerCapture(e.pointerId)};
 $('lienzo').onpointermove=e=>{if(!arrastre)return;const k=600/$('lienzo').clientWidth;foto.x+=(e.clientX-arrastre[0])*k;foto.y+=(e.clientY-arrastre[1])*k;arrastre=[e.clientX,e.clientY];dibuja()};

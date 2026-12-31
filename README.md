@@ -27,3 +27,7 @@ Los botones para subir fotos y videos solo funcionan en la versión de Claude. A
 - Confirmar los números de WhatsApp.
 
 Mapas © colaboradores de OpenStreetMap.
+
+## Contador de visitantes
+
+El pie de la página muestra las visitas guardadas en Supabase (proyecto "magnacel", función `visitas`). Cuenta una vez al día por navegador y solo guarda el total. Solo se activa en `github.io`; si el sitio cambia de dominio, hay que actualizar esa condición en `index.html`.
