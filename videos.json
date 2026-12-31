@@ -1,7 +1,13 @@
 [
   {
+    "id": "comercial-60",
+    "t": "Comercial de Magnacel, 60 segundos",
+    "v": "videos/comercial-magnacel-60s.mp4",
+    "p": "videos/comercial-magnacel-60s.jpg"
+  },
+  {
     "id": "comercial",
-    "t": "Comercial de Magnacel",
+    "t": "Comercial de Magnacel, 30 segundos",
     "v": "videos/comercial-magnacel.mp4",
     "p": "videos/comercial-magnacel.jpg"
   },
