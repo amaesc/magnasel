@@ -24,7 +24,6 @@ Los botones para subir fotos y videos solo funcionan en la versión de Claude. A
 ## Pendiente
 
 - Los equipos y precios son de ejemplo.
-- Confirmar los números de WhatsApp.
 
 Mapas © colaboradores de OpenStreetMap.
 
